@@ -49,17 +49,16 @@
 .clean-grid .big-number { margin: 20px 0 8px; }
 .clean-grid p { margin-bottom: 0; }
 .luban-summary .under-link { margin-top: 16px; text-decoration: none; }
-.clean-results thead th:nth-child(2) { width: 18%; }
-.clean-results tbody td:nth-child(2) { font-size: 12px; font-weight: 500; color: #b5c9d6; }
 .clean-results .pi-baseline > * { border-bottom-color: #ffffff48; }
 .clean-results .pi-baseline td, .clean-results .pi-baseline th { color: #b7d6ee; font-weight: 650; }
 .clean-results .pi-baseline i { background: #9dc7e8; }
 .clean-results tbody :is(td,th) { padding-top: 13px; padding-bottom: 13px; }
 .clean-results tbody th { width: 32%; }
 .clean-results tbody td { color: #c0d1df; white-space: nowrap; }
-.clean-results small { display: inline-block; margin-left: .5em; font-size: 11px; font-weight: 500; }
+.clean-results th small { display: inline-block; margin-left: .5em; font-size: 11px; font-weight: 500; }
+.clean-results td small { margin-right: .4em; font-size: .82em; font-weight: 500; }
 .clean-results tbody tr:first-child > * { color: var(--clay-light); font-weight: 700; }
-.clean-track { display: inline-block; vertical-align: middle; height: 4px; width: calc(100% - 85px); background: #ffffff10; margin-right: 22px; text-align: left; }
+.clean-track { float: left; margin-top: .8em; display: inline-block; vertical-align: middle; height: 4px; width: calc(100% - 125px); background: #ffffff10; margin-right: 22px; text-align: left; }
 .clean-track i { display: block; height: 100%; background: #79a2bf; }
 .clean-results tr:first-child i { background: var(--clay-light); }
 @media (max-width: 1024px) {
@@ -80,7 +79,7 @@
   .results-table-wrap { margin-top: 36px; }
   .results .paper-results { min-width: 590px; }
   .results-table-wrap .paper-results tr > :first-child { position: sticky; left: 0; background: var(--dark); box-shadow: 8px 0 8px -8px #0005; }
-  .clean-results small { margin-left: .35em; }
+  .clean-results th small { margin-left: .35em; }
   .results .clean-results, .results .piper-results table { min-width: 0; }
 }
 @media (max-width: 580px) {
@@ -92,11 +91,9 @@
   .piper-results table :is(td,th):not(:last-child) { padding-right: 5px; }
   .piper-results table thead th { font-size: 8px; letter-spacing: .04em; }
   .clean-results tbody th { width: 34%; }
-  .clean-results thead th:nth-child(2) { width: 17%; }
-  .clean-results tbody td:nth-child(2) { font-size: 11px; }
   .clean-results :is(th,td):not(:last-child) { padding-right: 6px; }
-  .clean-results small { display: block; margin: 3px 0 0; font-size: 10px; }
-  .clean-track { width: calc(100% - 68px); margin-right: 12px; }
+  .clean-results th small { display: block; margin: 3px 0 0; font-size: 10px; }
+  .clean-track { width: calc(100% - 100px); margin-right: 12px; }
   .results .under-link { gap: 12px; text-align: left; }
 }
 .results-intro { max-width: 350px; font-size: 14px; line-height: 1.85; }

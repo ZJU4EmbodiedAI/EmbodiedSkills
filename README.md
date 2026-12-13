@@ -74,9 +74,16 @@ Direct reports the three-run mean. EmbodiedSkills reports the mean ± sample sta
 
 On the Piper arm, block-in-bowl success rose from 10/20 to 14/20 and letter-in-bowl success rose from 7/20 to 12/20. The [project page](https://zju4embodiedai.github.io/EmbodiedSkills/#piper) shows recorded trials.
 
-### Additional RoboTwin 2.0 evaluation
+### Luban on RoboTwin 2.0
 
-A separate π₀.₅ evaluation averaged **51.12%** on Clean across 50 equally weighted tasks. The [RoboTwin results](https://zju4embodiedai.github.io/EmbodiedSkills/#robotwin) include a selected Clean leaderboard comparison and per-task π₀.₅ results from the Motus and LingBot-VA papers.
+Luban averaged **51.12%** Clean success across 50 equally weighted tasks, **8.14 percentage points** above the π₀.₅ baseline reported in [Motus, Table 14](https://arxiv.org/html/2512.13030v2#S9.T14).
+
+| Method | Clean success |
+| :--- | ---: |
+| **Luban (ours)** | **51.12%** |
+| π₀.₅ (Motus, Table 14) | 42.98% |
+
+Luban scored higher on 32 tasks, tied on 2 and scored lower on 16. The [per-task comparison](https://zju4embodiedai.github.io/EmbodiedSkills/#robotwin) also includes the separate π₀.₅ baseline from the LingBot-VA paper. Training and evaluation protocols may differ across reports.
 
 ## Installation
 

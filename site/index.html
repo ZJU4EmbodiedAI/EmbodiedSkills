@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/metaworld-hero.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=20261213">
+  <link rel="stylesheet" href="style.css?v=20261213b">
   <title>EmbodiedSkills — Anticipate. Compare. Act.</title>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -108,7 +108,7 @@
     <h2 id="results-title">Four benchmarks.<br><em>One selector.</em></h2>
     <div class="results-intro">
       <p>With EmbodiedSkills, the same frozen policies gain 2.00 to 6.88 percentage points in success rate across four simulations.</p>
-      <div class="results-jumps"><a href="#piper">Piper trials ↓</a><a href="#robotwin">RoboTwin 2.0 ↓</a></div>
+      <div class="results-jumps"><a href="#piper">Piper trials ↓</a><a href="#robotwin">Luban on RoboTwin ↓</a></div>
     </div>
   </div>
   <div class="benchmark-tabs" role="tablist" aria-label="Simulation results">
@@ -173,85 +173,91 @@
   <section class="robotwin-results" id="robotwin" aria-labelledby="robotwin-title">
     <div class="section-label"><span>ADDITIONAL EVALUATION</span><span>ROBOTWIN 2.0 · CLEAN</span></div>
     <div class="clean-grid">
-      <div>
-        <h3 id="robotwin-title">π₀.₅ on RoboTwin 2.0</h3>
+      <div class="luban-summary">
+        <h3 id="robotwin-title">Luban on RoboTwin 2.0</h3>
         <div class="big-number"><span>51.12</span><span>%</span></div>
         <span class="micro">CLEAN SUCCESS · 50-TASK MEAN</span>
-        <p>We averaged π₀.₅ success rates across 50 tasks, giving each task equal weight. The table shows the five methods below this mean on the <a href="https://robotwin-platform.github.io/leaderboard" target="_blank" rel="noopener">Clean → Clean leaderboard ↗</a>.</p>
+        <div class="result-gain"><span>+8.14</span> percentage points</div>
+        <p>Luban averaged 51.12% across 50 tasks, compared with 42.98% for the π₀.₅ baseline reported in <a href="https://arxiv.org/html/2512.13030v2#S9.T14" target="_blank" rel="noopener">Motus, Table 14 ↗</a>.</p>
+        <p>Luban scored higher on 32 tasks, tied on 2 and scored lower on 16.</p>
       </div>
-      <table class="clean-results">
-        <caption class="visually-hidden">Selected RoboTwin 2.0 Clean results. The five leaderboard entries scored below the 51.12% reference.</caption>
-        <thead><tr><th scope="col">Method</th><th scope="col">Clean success</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">π₀.₅ <small>This evaluation</small></th><td><span class="clean-track"><i style="width:51.12%"></i></span>51.12%</td></tr>
-          <tr><th scope="row">starVLA</th><td><span class="clean-track"><i style="width:46.52%"></i></span>46.52%</td></tr>
-          <tr><th scope="row">π₀</th><td><span class="clean-track"><i style="width:46.42%"></i></span>46.42%</td></tr>
-          <tr><th scope="row">RDT</th><td><span class="clean-track"><i style="width:34.50%"></i></span>34.50%</td></tr>
-          <tr><th scope="row">ACT</th><td><span class="clean-track"><i style="width:29.74%"></i></span>29.74%</td></tr>
-          <tr><th scope="row">DP</th><td><span class="clean-track"><i style="width:28.04%"></i></span>28.04%</td></tr>
-        </tbody>
-      </table>
+      <div class="clean-comparison">
+        <table class="clean-results">
+          <caption class="visually-hidden">Luban, the π₀.₅ baseline from Motus and five selected RoboTwin Clean results</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Clean success</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Luban <small>Ours</small></th><td><span class="clean-track"><i style="width:51.12%"></i></span>51.12%</td></tr>
+            <tr class="pi-baseline"><th scope="row">π₀.₅ <small>Motus, Table 14</small></th><td><span class="clean-track"><i style="width:42.98%"></i></span>42.98%</td></tr>
+            <tr><th scope="row">starVLA</th><td><span class="clean-track"><i style="width:46.52%"></i></span>46.52%</td></tr>
+            <tr><th scope="row">π₀</th><td><span class="clean-track"><i style="width:46.42%"></i></span>46.42%</td></tr>
+            <tr><th scope="row">RDT</th><td><span class="clean-track"><i style="width:34.50%"></i></span>34.50%</td></tr>
+            <tr><th scope="row">ACT</th><td><span class="clean-track"><i style="width:29.74%"></i></span>29.74%</td></tr>
+            <tr><th scope="row">DP</th><td><span class="clean-track"><i style="width:28.04%"></i></span>28.04%</td></tr>
+          </tbody>
+        </table>
+        <p class="clean-source">The last five rows show selected methods from the <a href="https://robotwin-platform.github.io/leaderboard" target="_blank" rel="noopener">RoboTwin Clean leaderboard ↗</a> with lower success rates than Luban.</p>
+      </div>
     </div>
     <details class="task-details" id="robotwin-tasks">
-      <summary>Compare π₀.₅ across all 50 tasks <span aria-hidden="true"></span></summary>
-      <p>The last two columns show the π₀.₅ baselines reported in <a href="https://arxiv.org/html/2512.13030v2#S9.T14" target="_blank" rel="noopener">Motus, Table 14 ↗</a> and <a href="https://arxiv.org/html/2601.21998v2#Ax1.T1" target="_blank" rel="noopener">LingBot-VA, Table S1 ↗</a>. The papers call the fixed setting Clean and Easy, respectively. Training and evaluation protocols can differ.</p>
+      <summary>Luban vs. π₀.₅ across all 50 tasks <span aria-hidden="true"></span></summary>
+      <p>Each task has equal weight. The difference in percentage points is Luban minus the π₀.₅ baseline in <a href="https://arxiv.org/html/2512.13030v2#S9.T14" target="_blank" rel="noopener">Motus, Table 14 ↗</a> (Clean). The last column gives the separate π₀.₅ baseline in <a href="https://arxiv.org/html/2601.21998v2#Ax1.T1" target="_blank" rel="noopener">LingBot-VA, Table S1 ↗</a> (Easy). Training and evaluation protocols may differ across reports.</p>
       <div class="task-scroll" role="region" aria-label="RoboTwin per-task Clean success rates" tabindex="0">
         <table class="task-results">
-          <caption class="visually-hidden">Per-task success rates for three π₀.₅ evaluations on fixed scenes</caption>
-          <thead><tr><th scope="col">Task</th><th scope="col">This evaluation</th><th scope="col">Motus paper</th><th scope="col">LingBot-VA paper</th></tr></thead>
+          <caption class="visually-hidden">Luban and two published π₀.₅ baselines on RoboTwin 2.0</caption>
+          <thead><tr><th scope="col">Task</th><th scope="col">Luban</th><th scope="col">π₀.₅<br>Motus</th><th scope="col" aria-label="Luban minus the Motus π₀.₅ baseline in percentage points">Δ (pp)</th><th scope="col">π₀.₅<br>LingBot-VA</th></tr></thead>
           <tbody>
-              <tr><th scope="row"><span>01</span>Adjust Bottle</th><td>91%</td><td>79%</td><td>100%</td></tr>
-              <tr><th scope="row"><span>02</span>Beat Block Hammer</th><td>90%</td><td>63%</td><td>96%</td></tr>
-              <tr><th scope="row"><span>03</span>Blocks Ranking RGB</th><td>7%</td><td>43%</td><td>92%</td></tr>
-              <tr><th scope="row"><span>04</span>Blocks Ranking Size</th><td>34%</td><td>8%</td><td>49%</td></tr>
-              <tr><th scope="row"><span>05</span>Click Alarmclock</th><td>93%</td><td>97%</td><td>98%</td></tr>
-              <tr><th scope="row"><span>06</span>Click Bell</th><td>91%</td><td>75%</td><td>99%</td></tr>
-              <tr><th scope="row"><span>07</span>Dump Bin Bigbin</th><td>88%</td><td>30%</td><td>92%</td></tr>
-              <tr><th scope="row"><span>08</span>Grab Roller</th><td>94%</td><td>90%</td><td>100%</td></tr>
-              <tr><th scope="row"><span>09</span>Handover Block</th><td>28%</td><td>18%</td><td>66%</td></tr>
-              <tr><th scope="row"><span>10</span>Handover Mic</th><td>47%</td><td>28%</td><td>98%</td></tr>
-              <tr><th scope="row"><span>11</span>Hanging Mug</th><td>12%</td><td>3%</td><td>18%</td></tr>
-              <tr><th scope="row"><span>12</span>Lift Pot</th><td>15%</td><td>0%</td><td>96%</td></tr>
-              <tr><th scope="row"><span>13</span>Move Can Pot</th><td>79%</td><td>29%</td><td>51%</td></tr>
-              <tr><th scope="row"><span>14</span>Move Pillbottle Pad</th><td>18%</td><td>33%</td><td>84%</td></tr>
-              <tr><th scope="row"><span>15</span>Move Playingcard Away</th><td>92%</td><td>59%</td><td>96%</td></tr>
-              <tr><th scope="row"><span>16</span>Move Stapler Pad</th><td>16%</td><td>16%</td><td>56%</td></tr>
-              <tr><th scope="row"><span>17</span>Open Laptop</th><td>24%</td><td>19%</td><td>90%</td></tr>
-              <tr><th scope="row"><span>18</span>Open Microwave</th><td>52%</td><td>35%</td><td>34%</td></tr>
-              <tr><th scope="row"><span>19</span>Pick Diverse Bottles</th><td>10%</td><td>5%</td><td>81%</td></tr>
-              <tr><th scope="row"><span>20</span>Pick Dual Bottles</th><td>12%</td><td>10%</td><td>93%</td></tr>
-              <tr><th scope="row"><span>21</span>Place A2B Left</th><td>49%</td><td>62%</td><td>87%</td></tr>
-              <tr><th scope="row"><span>22</span>Place A2B Right</th><td>54%</td><td>62%</td><td>87%</td></tr>
-              <tr><th scope="row"><span>23</span>Place Bread Basket</th><td>58%</td><td>48%</td><td>77%</td></tr>
-              <tr><th scope="row"><span>24</span>Place Bread Skillet</th><td>90%</td><td>38%</td><td>85%</td></tr>
-              <tr><th scope="row"><span>25</span>Place Burger Fries</th><td>64%</td><td>66%</td><td>94%</td></tr>
-              <tr><th scope="row"><span>26</span>Place Can Basket</th><td>76%</td><td>19%</td><td>62%</td></tr>
-              <tr><th scope="row"><span>27</span>Place Cans Plasticbox</th><td>39%</td><td>40%</td><td>94%</td></tr>
-              <tr><th scope="row"><span>28</span>Place Container Plate</th><td>93%</td><td>71%</td><td>99%</td></tr>
-              <tr><th scope="row"><span>29</span>Place Dual Shoes</th><td>14%</td><td>12%</td><td>75%</td></tr>
-              <tr><th scope="row"><span>30</span>Place Empty Cup</th><td>86%</td><td>75%</td><td>100%</td></tr>
-              <tr><th scope="row"><span>31</span>Place Fan</th><td>44%</td><td>25%</td><td>87%</td></tr>
-              <tr><th scope="row"><span>32</span>Place Mouse Pad</th><td>19%</td><td>21%</td><td>60%</td></tr>
-              <tr><th scope="row"><span>33</span>Place Object Basket</th><td>41%</td><td>43%</td><td>80%</td></tr>
-              <tr><th scope="row"><span>34</span>Place Object Scale</th><td>55%</td><td>40%</td><td>86%</td></tr>
-              <tr><th scope="row"><span>35</span>Place Object Stand</th><td>77%</td><td>74%</td><td>91%</td></tr>
-              <tr><th scope="row"><span>36</span>Place Phone Stand</th><td>50%</td><td>49%</td><td>81%</td></tr>
-              <tr><th scope="row"><span>37</span>Place Shoe</th><td>72%</td><td>57%</td><td>92%</td></tr>
-              <tr><th scope="row"><span>38</span>Press Stapler</th><td>89%</td><td>80%</td><td>87%</td></tr>
-              <tr><th scope="row"><span>39</span>Put Bottles Dustbin</th><td>8%</td><td>12%</td><td>84%</td></tr>
-              <tr><th scope="row"><span>40</span>Put Object Cabinet</th><td>23%</td><td>24%</td><td>80%</td></tr>
-              <tr><th scope="row"><span>41</span>Rotate QRcode</th><td>53%</td><td>47%</td><td>89%</td></tr>
-              <tr><th scope="row"><span>42</span>Scan Object</th><td>12%</td><td>42%</td><td>72%</td></tr>
-              <tr><th scope="row"><span>43</span>Shake Bottle Horizontally</th><td>94%</td><td>96%</td><td>99%</td></tr>
-              <tr><th scope="row"><span>44</span>Shake Bottle</th><td>91%</td><td>91%</td><td>99%</td></tr>
-              <tr><th scope="row"><span>45</span>Stack Blocks Three</th><td>6%</td><td>15%</td><td>91%</td></tr>
-              <tr><th scope="row"><span>46</span>Stack Blocks Two</th><td>57%</td><td>48%</td><td>97%</td></tr>
-              <tr><th scope="row"><span>47</span>Stack Bowls Three</th><td>38%</td><td>33%</td><td>77%</td></tr>
-              <tr><th scope="row"><span>48</span>Stack Bowls Two</th><td>69%</td><td>78%</td><td>95%</td></tr>
-              <tr><th scope="row"><span>49</span>Stamp Seal</th><td>31%</td><td>36%</td><td>79%</td></tr>
-              <tr><th scope="row"><span>50</span>Turn Switch</th><td>11%</td><td>5%</td><td>62%</td></tr>
+              <tr><th scope="row"><span>01</span>Adjust Bottle</th><td>91%</td><td>79%</td><td class="difference positive">+12</td><td>100%</td></tr>
+              <tr><th scope="row"><span>02</span>Beat Block Hammer</th><td>90%</td><td>63%</td><td class="difference positive">+27</td><td>96%</td></tr>
+              <tr><th scope="row"><span>03</span>Blocks Ranking RGB</th><td>7%</td><td>43%</td><td class="difference negative">−36</td><td>92%</td></tr>
+              <tr><th scope="row"><span>04</span>Blocks Ranking Size</th><td>34%</td><td>8%</td><td class="difference positive">+26</td><td>49%</td></tr>
+              <tr><th scope="row"><span>05</span>Click Alarmclock</th><td>93%</td><td>97%</td><td class="difference negative">−4</td><td>98%</td></tr>
+              <tr><th scope="row"><span>06</span>Click Bell</th><td>91%</td><td>75%</td><td class="difference positive">+16</td><td>99%</td></tr>
+              <tr><th scope="row"><span>07</span>Dump Bin Bigbin</th><td>88%</td><td>30%</td><td class="difference positive">+58</td><td>92%</td></tr>
+              <tr><th scope="row"><span>08</span>Grab Roller</th><td>94%</td><td>90%</td><td class="difference positive">+4</td><td>100%</td></tr>
+              <tr><th scope="row"><span>09</span>Handover Block</th><td>28%</td><td>18%</td><td class="difference positive">+10</td><td>66%</td></tr>
+              <tr><th scope="row"><span>10</span>Handover Mic</th><td>47%</td><td>28%</td><td class="difference positive">+19</td><td>98%</td></tr>
+              <tr><th scope="row"><span>11</span>Hanging Mug</th><td>12%</td><td>3%</td><td class="difference positive">+9</td><td>18%</td></tr>
+              <tr><th scope="row"><span>12</span>Lift Pot</th><td>15%</td><td>0%</td><td class="difference positive">+15</td><td>96%</td></tr>
+              <tr><th scope="row"><span>13</span>Move Can Pot</th><td>79%</td><td>29%</td><td class="difference positive">+50</td><td>51%</td></tr>
+              <tr><th scope="row"><span>14</span>Move Pillbottle Pad</th><td>18%</td><td>33%</td><td class="difference negative">−15</td><td>84%</td></tr>
+              <tr><th scope="row"><span>15</span>Move Playingcard Away</th><td>92%</td><td>59%</td><td class="difference positive">+33</td><td>96%</td></tr>
+              <tr><th scope="row"><span>16</span>Move Stapler Pad</th><td>16%</td><td>16%</td><td class="difference equal">0</td><td>56%</td></tr>
+              <tr><th scope="row"><span>17</span>Open Laptop</th><td>24%</td><td>19%</td><td class="difference positive">+5</td><td>90%</td></tr>
+              <tr><th scope="row"><span>18</span>Open Microwave</th><td>52%</td><td>35%</td><td class="difference positive">+17</td><td>34%</td></tr>
+              <tr><th scope="row"><span>19</span>Pick Diverse Bottles</th><td>10%</td><td>5%</td><td class="difference positive">+5</td><td>81%</td></tr>
+              <tr><th scope="row"><span>20</span>Pick Dual Bottles</th><td>12%</td><td>10%</td><td class="difference positive">+2</td><td>93%</td></tr>
+              <tr><th scope="row"><span>21</span>Place A2B Left</th><td>49%</td><td>62%</td><td class="difference negative">−13</td><td>87%</td></tr>
+              <tr><th scope="row"><span>22</span>Place A2B Right</th><td>54%</td><td>62%</td><td class="difference negative">−8</td><td>87%</td></tr>
+              <tr><th scope="row"><span>23</span>Place Bread Basket</th><td>58%</td><td>48%</td><td class="difference positive">+10</td><td>77%</td></tr>
+              <tr><th scope="row"><span>24</span>Place Bread Skillet</th><td>90%</td><td>38%</td><td class="difference positive">+52</td><td>85%</td></tr>
+              <tr><th scope="row"><span>25</span>Place Burger Fries</th><td>64%</td><td>66%</td><td class="difference negative">−2</td><td>94%</td></tr>
+              <tr><th scope="row"><span>26</span>Place Can Basket</th><td>76%</td><td>19%</td><td class="difference positive">+57</td><td>62%</td></tr>
+              <tr><th scope="row"><span>27</span>Place Cans Plasticbox</th><td>39%</td><td>40%</td><td class="difference negative">−1</td><td>94%</td></tr>
+              <tr><th scope="row"><span>28</span>Place Container Plate</th><td>93%</td><td>71%</td><td class="difference positive">+22</td><td>99%</td></tr>
+              <tr><th scope="row"><span>29</span>Place Dual Shoes</th><td>14%</td><td>12%</td><td class="difference positive">+2</td><td>75%</td></tr>
+              <tr><th scope="row"><span>30</span>Place Empty Cup</th><td>86%</td><td>75%</td><td class="difference positive">+11</td><td>100%</td></tr>
+              <tr><th scope="row"><span>31</span>Place Fan</th><td>44%</td><td>25%</td><td class="difference positive">+19</td><td>87%</td></tr>
+              <tr><th scope="row"><span>32</span>Place Mouse Pad</th><td>19%</td><td>21%</td><td class="difference negative">−2</td><td>60%</td></tr>
+              <tr><th scope="row"><span>33</span>Place Object Basket</th><td>41%</td><td>43%</td><td class="difference negative">−2</td><td>80%</td></tr>
+              <tr><th scope="row"><span>34</span>Place Object Scale</th><td>55%</td><td>40%</td><td class="difference positive">+15</td><td>86%</td></tr>
+              <tr><th scope="row"><span>35</span>Place Object Stand</th><td>77%</td><td>74%</td><td class="difference positive">+3</td><td>91%</td></tr>
+              <tr><th scope="row"><span>36</span>Place Phone Stand</th><td>50%</td><td>49%</td><td class="difference positive">+1</td><td>81%</td></tr>
+              <tr><th scope="row"><span>37</span>Place Shoe</th><td>72%</td><td>57%</td><td class="difference positive">+15</td><td>92%</td></tr>
+              <tr><th scope="row"><span>38</span>Press Stapler</th><td>89%</td><td>80%</td><td class="difference positive">+9</td><td>87%</td></tr>
+              <tr><th scope="row"><span>39</span>Put Bottles Dustbin</th><td>8%</td><td>12%</td><td class="difference negative">−4</td><td>84%</td></tr>
+              <tr><th scope="row"><span>40</span>Put Object Cabinet</th><td>23%</td><td>24%</td><td class="difference negative">−1</td><td>80%</td></tr>
+              <tr><th scope="row"><span>41</span>Rotate QRcode</th><td>53%</td><td>47%</td><td class="difference positive">+6</td><td>89%</td></tr>
+              <tr><th scope="row"><span>42</span>Scan Object</th><td>12%</td><td>42%</td><td class="difference negative">−30</td><td>72%</td></tr>
+              <tr><th scope="row"><span>43</span>Shake Bottle Horizontally</th><td>94%</td><td>96%</td><td class="difference negative">−2</td><td>99%</td></tr>
+              <tr><th scope="row"><span>44</span>Shake Bottle</th><td>91%</td><td>91%</td><td class="difference equal">0</td><td>99%</td></tr>
+              <tr><th scope="row"><span>45</span>Stack Blocks Three</th><td>6%</td><td>15%</td><td class="difference negative">−9</td><td>91%</td></tr>
+              <tr><th scope="row"><span>46</span>Stack Blocks Two</th><td>57%</td><td>48%</td><td class="difference positive">+9</td><td>97%</td></tr>
+              <tr><th scope="row"><span>47</span>Stack Bowls Three</th><td>38%</td><td>33%</td><td class="difference positive">+5</td><td>77%</td></tr>
+              <tr><th scope="row"><span>48</span>Stack Bowls Two</th><td>69%</td><td>78%</td><td class="difference negative">−9</td><td>95%</td></tr>
+              <tr><th scope="row"><span>49</span>Stamp Seal</th><td>31%</td><td>36%</td><td class="difference negative">−5</td><td>79%</td></tr>
+              <tr><th scope="row"><span>50</span>Turn Switch</th><td>11%</td><td>5%</td><td class="difference positive">+6</td><td>62%</td></tr>
           </tbody>
-          <tfoot><tr><th scope="row">50-task mean</th><td>51.12%</td><td>42.98%</td><td>82.74%</td></tr></tfoot>
+          <tfoot><tr><th scope="row">50-task mean</th><td>51.12%</td><td>42.98%</td><td class="difference positive">+8.14</td><td>82.74%</td></tr></tfoot>
         </table>
       </div>
     </details>

@@ -328,33 +328,57 @@ new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) setPlayback(f
 showTrajectory('basketball');
 
 const benchmarks = {
-  mt50: { value:78.64, direct:76.28, gain:2.36, metric:'COMPLETE-TASK SUCCESS', policy:'Direct π₀.₅', description:'50 manipulation tasks with a frozen π₀.₅ policy. The loop compares action chunks at each decision.', count:'2,500 evaluation episodes', note:'Same frozen policy backbone; success is measured on the complete task.' },
-  cliport: { value:36.83, direct:33.94, gain:2.89, metric:'COMPLETE-TASK SUCCESS', policy:'Direct CLIPort', description:'Language-conditioned pick-and-place tasks. The selected first action is followed by the original frozen policy.', count:'1,800 evaluation instances', note:'Branch outcomes measure complete-task success after frozen-policy continuation.' },
-  calvin: { value:77.90, direct:77.10, gain:.80, metric:'FIVE-TASK CHAIN SUCCESS · SR₅', policy:'Direct FLOWER', description:'Long-horizon language-conditioned manipulation with a frozen FLOWER policy. SR₅ measures completion of all five tasks.', count:'1,000 evaluation chains', note:'The metric here is five-task chain success (SR₅), reported in the paper’s CALVIN comparison.' }
+  mt50: {
+    metric: 'COMPLETE-TASK SUCCESS',
+    description: 'EmbodiedSkills chooses a new action chunk every eight control steps, with up to 300 steps per episode.',
+    count: '50 tasks × 50 episodes · 2,500 episodes per run',
+    note: 'Success increased on 22 tasks, held steady on 21 and fell on seven.'
+  },
+  cliport: {
+    metric: 'COMPLETE-TASK SUCCESS',
+    description: 'EmbodiedSkills selects the first pick-and-place action. The frozen CLIPort policy then finishes the task.',
+    count: '18 settings × 100 episodes · 1,800 episodes per run',
+    note: 'Success increased in 12 settings, held steady in two and fell in four.'
+  },
+  calvin: {
+    metric: 'FIVE-TASK CHAIN SUCCESS · SR₅',
+    description: 'FLOWER executes five instructions in sequence. EmbodiedSkills intervenes once during one designated subtask.',
+    count: '1,000 five-task chains per run',
+    note: 'On average, EmbodiedSkills completed 794 chains per run, up from 774 with FLOWER alone.'
+  },
+  simpler: {
+    metric: 'COMPLETE-TASK SUCCESS',
+    description: 'EmbodiedSkills selects an action after the first control step. The frozen Bridge π₀ policy continues from there.',
+    count: '96 scenes × 3 rollout seeds · 288 episodes per run',
+    note: 'Success rose on all four tasks. Stacking the green block on the yellow block improved from 34.72% to 44.44%.'
+  }
 };
 let countFrame;
 function showBenchmark(id, animate=true) {
   const data = benchmarks[id];
+  const row = document.getElementById('score-' + id);
+  const value = parseFloat($('.mean', row).textContent);
+  const direct = parseFloat($('.direct', row).textContent);
   selectTab($$('[data-benchmark]'), $(`[data-benchmark="${id}"]`));
   $('#benchmark-panel').setAttribute('aria-labelledby', `bench-${id}`);
   $('#result-metric').textContent = data.metric;
-  $('#result-gain').textContent = `+${data.gain.toFixed(2)}`;
+  $('#result-gain').textContent = `+${(value - direct).toFixed(2)}`;
   $('#result-description').textContent = data.description;
   $('#result-count').textContent = data.count;
   $('#result-note').textContent = data.note;
-  $('#direct-policy-name').textContent = data.policy;
-  $('#direct-number').textContent = `${data.direct.toFixed(2)}%`;
-  $('#ours-number').textContent = `${data.value.toFixed(2)}%`;
-  $('#direct-bar').style.setProperty('--bar', `${data.direct}%`);
-  $('#ours-bar').style.setProperty('--bar', `${data.value}%`);
+  $('#direct-policy-name').textContent = 'Direct ' + row.cells[1].textContent;
+  $('#direct-number').textContent = `${direct.toFixed(2)}%`;
+  $('#ours-number').textContent = `${value.toFixed(2)}%`;
+  $('#direct-bar').style.setProperty('--bar', `${direct}%`);
+  $('#ours-bar').style.setProperty('--bar', `${value}%`);
   cancelAnimationFrame(countFrame);
   const initial = Number($('#result-value').textContent);
-  if (!animate || motionPaused) $('#result-value').textContent = data.value.toFixed(2);
+  if (!animate || motionPaused) $('#result-value').textContent = value.toFixed(2);
   else {
     const start = performance.now();
     const count = time => {
       const t = Math.min((time - start) / 600, 1);
-      $('#result-value').textContent = (initial + (data.value-initial)*(1-Math.pow(1-t,3))).toFixed(2);
+      $('#result-value').textContent = (initial + (value-initial)*(1-Math.pow(1-t,3))).toFixed(2);
       if (t < 1) countFrame = requestAnimationFrame(count);
     };
     countFrame = requestAnimationFrame(count);

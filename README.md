@@ -57,19 +57,26 @@ Once the three WAM members are trained, they are frozen and the comparison head 
 
 ## Results
 
-The paper evaluates consequence-aware policy augmentation across continuous control, spatial manipulation and long-horizon task chains.
+The current manuscript evaluates EmbodiedSkills with CR-WAM on four simulation benchmarks.
 
 <p align="center">
-  <img src="docs/assets/results.png" alt="Policy augmentation comparisons on MetaWorld MT50, CLIPort and CALVIN" width="100%">
+  <img src="docs/assets/results.png" alt="Frozen-policy comparisons on MetaWorld MT50, CLIPort, CALVIN and Simpler" width="100%">
 </p>
 
-| Benchmark | Frozen policy | Direct policy | EmbodiedSkills | Gain |
-| :--- | :--- | ---: | ---: | ---: |
-| MetaWorld MT50 | π₀.₅ | 76.28% | **78.64%** | +2.36 pp |
-| CLIPort | CLIPort | 33.94% | **36.83%** | +2.89 pp |
-| CALVIN | FLOWER | 77.10% | **77.90%** | +0.80 pp |
+| Benchmark | Frozen policy | Trials per run | Direct | EmbodiedSkills | Gain |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| MetaWorld MT50 | π₀.₅ | 2,500 | 75.80% | **81.63 ± 0.57%** | +5.83 pp |
+| CLIPort | CLIPort | 1,800 | 34.00% | **36.53 ± 0.91%** | +2.53 pp |
+| CALVIN | FLOWER | 1,000 | 77.40% | **79.40 ± 1.30%** | +2.00 pp |
+| Simpler | π₀ (Bridge) | 288 | 61.11% | **67.99 ± 2.59%** | +6.88 pp |
 
-MetaWorld and CLIPort report complete-task success; CALVIN reports completion of all five tasks in a chain. The paper describes the benchmark-specific proposal and intervention protocols. The training presets in this repository cover the spatial and continuous core models.
+Direct reports the three-run mean. EmbodiedSkills reports the mean ± sample standard deviation across five independent training and evaluation runs. CALVIN measures completion of all five tasks in a chain (SR5). The other benchmarks measure complete-task success.
+
+On the Piper arm, block-in-bowl success rose from 10/20 to 14/20 and letter-in-bowl success rose from 7/20 to 12/20. The [project page](https://zju4embodiedai.github.io/EmbodiedSkills/#piper) shows recorded trials.
+
+### Additional RoboTwin 2.0 evaluation
+
+A separate π₀.₅ evaluation averaged **51.12%** on Clean across 50 equally weighted tasks. The [RoboTwin results](https://zju4embodiedai.github.io/EmbodiedSkills/#robotwin) include a selected Clean leaderboard comparison and per-task π₀.₅ results from the Motus and LingBot-VA papers.
 
 ## Installation
 

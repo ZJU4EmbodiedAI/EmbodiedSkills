@@ -10,7 +10,7 @@ python -m http.server 8765 --directory site
 
 Open `http://localhost:8765`. A local HTTP server is required for JavaScript module loading.
 
-The interactive examples in `site/evidence.js` contain published candidate scores, outcomes and references to recorded observations. The two MetaWorld players replay saved trajectory frames; the moving paths and latent grids in the explanatory diagrams are illustrations. The benchmark figures and values follow the current paper. Update the values in both `site/index.html` and `site/app.js` when revising results.
+The interactive examples in `site/evidence.js` contain published candidate scores, outcomes and references to recorded observations. The two MetaWorld players replay saved trajectory frames; the moving paths and latent grids in the explanatory diagrams are illustrations. The chart reads its numbers from the simulation table in `site/index.html`. When revising the paper results, update the table, the initial MetaWorld panel, the descriptions in `site/app.js` and the comparison figure. Keep the separate RoboTwin evaluation and its published baseline links in the RoboTwin section.
 
 The site is published from the root of the `gh-pages` branch. After committing changes under `site/`, publish with:
 

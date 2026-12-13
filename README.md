@@ -76,14 +76,12 @@ On the Piper arm, block-in-bowl success rose from 10/20 to 14/20 and letter-in-b
 
 ### Luban on RoboTwin 2.0
 
-Luban averaged **51.12%** Clean success across 50 equally weighted tasks, **8.14 percentage points** above the π₀.₅ baseline reported in [Motus, Table 14](https://arxiv.org/html/2512.13030v2#S9.T14).
+[Luban](https://zju4embodiedai.github.io/EmbodiedSkills/#robotwin) succeeded in **3,079 of 5,000** Clean episodes across 50 tasks, with 100 trials per task.
 
-| Method | Clean success |
-| :--- | ---: |
-| **Luban (ours)** | **51.12%** |
-| π₀.₅ (Motus, Table 14) | 42.98% |
-
-Luban scored higher on 32 tasks, tied on 2 and scored lower on 16. The [per-task comparison](https://zju4embodiedai.github.io/EmbodiedSkills/#robotwin) also includes the separate π₀.₅ baseline from the LingBot-VA paper. Training and evaluation protocols may differ across reports.
+| Method | Metric | Success rate |
+| :--- | :--- | ---: |
+| **Luban (ours)** | Clean | **61.58%** |
+| [π₀.₅](https://robotwin-platform.github.io/leaderboard) | Avg. | 58.33% |
 
 ## Installation
 
